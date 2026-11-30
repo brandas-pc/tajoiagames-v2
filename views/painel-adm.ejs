@@ -1,407 +1,270 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <%- include('includes/head.ejs') -%>
+
+  <body>
     <%- include('includes/header.ejs') -%>
 
-        <body>
-            <div class="container text-center mt-5">
-                <h1>PAINEL DE ADM</h1>
-                <div class="d-flex flex-column align-items-center gap-3 mt-4">
-                    <button class="btn btn-danger w-50 py-3" id="mostrar-usuarios">Mostrar Usuários (NÃO ADMS)</button>
-                    <button class="btn btn-warning w-50 py-3" id="mostrar-pedidos">Mostrar Pedidos</button>
-                    <button class="btn btn-success w-50 py-3" id="cadastrar-jogo">Cadastrar Jogo</button>
-                    <button class="btn btn-success w-50 py-3" id="alterar-jogo">Alterar Jogo</button>
-                    <button class="btn btn-primary w-50 py-3" id="deletar-jogo">Deletar Jogo</button>
-                </div>
+    <div class="container my-5 py-3">
+      <!-- Cabeçalho do Painel -->
+      <div class="p-4 rounded-4 border border-secondary mb-4 tajoia-header-admin">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <span class="tajoia-badge tajoia-badge-danger mb-2">PAINEL ADMINISTRATIVO</span>
+            <h1 class="text-white fw-bold mb-1">Gerenciamento TaJoia Games</h1>
+            <p class="text-white-50 mb-0">Logado como: <strong class="text-white"><%= user ? user.nome : 'Administrador' %></strong> (<%= user ? user.email : '' %>)</p>
+          </div>
+          <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+            <a href="/" class="btn tajoia-panel-btn tajoia-btn-primary">Ver Loja</a>
+            <a href="/logout" class="btn tajoia-panel-btn tajoia-btn-danger">Encerrar Sessão</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de Ação Rápida -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-dark" id="btn-catalogo-jogos">
+            🎮 Catálogo (<%= typeof jogos !== 'undefined' ? jogos.length : 0 %>)
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-primary" id="mostrar-usuarios">
+            👥 Clientes
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-primary" id="mostrar-pedidos">
+            📦 Pedidos
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-success" id="cadastrar-jogo">
+            ➕ Novo Jogo
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-dark" id="alterar-jogo">
+            ✏️ Alterar Jogo
+          </button>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <button class="btn w-100 py-3 fw-bold tajoia-btn-danger" id="deletar-jogo">
+            🗑️ Deletar Jogo
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. TABELA RÁPIDA DE JOGOS CADASTRADOS -->
+      <div id="catalogo-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h3 class="text-white mb-0">Catálogo Atual de Jogos</h3>
+          <small class="text-white-50">Clique em "Editar" para carregar os dados do jogo automaticamente</small>
+        </div>
+        <div class="table-responsive">
+          <table class="tajoia-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Capa</th>
+                <th>Nome</th>
+                <th>Desenvolvedora</th>
+                <th>Plataformas</th>
+                <th>Preço</th>
+                <th class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (typeof jogos !== 'undefined' && jogos.length > 0) { %>
+                <% jogos.forEach(j => { %>
+                  <tr>
+                    <td class="fw-bold tajoia-text-gold">#<%= j.id_jogo %></td>
+                    <td><img src="/<%= j.imagem %>" alt="<%= j.nome %>" class="tajoia-thumb-sm"></td>
+                    <td class="fw-bold"><a href="/single-product/<%= encodeURIComponent(j.nome) %>" class="text-white text-decoration-none"><%= j.nome %></a></td>
+                    <td><%= j.desenvolvedor %></td>
+                    <td><small class="text-white-50"><%= j.Plataforma %></small></td>
+                    <td class="fw-bold tajoia-text-accent">R$ <%= formatCurrency(j.preco) %></td>
+                    <td class="text-end">
+                      <button type="button" class="btn btn-sm me-1 btn-quick-edit tajoia-btn-primary py-1 px-3" data-id="<%= j.id_jogo %>">Editar</button>
+                      <button type="button" class="btn btn-sm btn-quick-delete tajoia-btn-danger py-1 px-3" data-id="<%= j.id_jogo %>">Excluir</button>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. CONTAINER DE USUÁRIOS -->
+      <div id="usuarios-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel" style="display: none;"></div>
+
+      <!-- 3. CONTAINER DE PEDIDOS -->
+      <div id="pedidos-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel" style="display: none;"></div>
+
+      <!-- 4. FORMULÁRIO DE DELETAR JOGO -->
+      <div id="delete-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel" style="display: none;">
+        <h3 class="text-white mb-3">Excluir Jogo por ID</h3>
+        <form id="formDeletarJogo">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label for="idJogo" class="form-label text-white-50">ID do Jogo</label>
+              <input type="number" name="idJogo" class="form-control bg-dark text-white border-secondary" id="idJogo" placeholder="Digite o ID do jogo..." required>
+            </div>
+            <div class="col-md-4">
+              <button type="button" id="buscarJogo" class="btn tajoia-panel-btn tajoia-btn-primary">Buscar Jogo</button>
+            </div>
+          </div>
+          <p id="nomeJogo" class="mt-3 fs-5 fw-bold tajoia-text-gold"></p>
+          <button type="button" id="confirmarDelecao" class="btn tajoia-panel-btn tajoia-btn-danger mt-2" style="display: none;">Confirmar Exclusão Definitiva</button>
+        </form>
+      </div>
+
+      <!-- 5. FORMULÁRIO DE CADASTRAR JOGO -->
+      <div id="create-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel" style="display: none;">
+        <h3 class="text-white mb-3">Cadastrar Novo Jogo</h3>
+        <form id="formJogo" action="/painel-adm/cadastrar-jogo" method="post" enctype="multipart/form-data">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Nome do Jogo *</label>
+              <input type="text" name="nomeJogo" class="form-control bg-dark text-white border-secondary" placeholder="Ex: Hollow Knight: Silksong" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Desenvolvedora *</label>
+              <input type="text" name="desenvolvedora" class="form-control bg-dark text-white border-secondary" placeholder="Ex: Team Cherry" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Editora *</label>
+              <input type="text" name="editora" class="form-control bg-dark text-white border-secondary" placeholder="Ex: Team Cherry" required>
             </div>
 
-            <div id="jogos-container" class="mt-3">
-                <form id="formDeletarJogo" style="display: none;">
-                    <div class="form-group">
-                        <label for="idJogo">ID do Jogo</label>
-                        <input type="number" name="idJogo" class="form-control" id="idJogo" placeholder="Digite o ID do jogo..." required>
-                    </div>
-                    <button type="button" id="buscarJogo" class="btn btn-info mt-3">Buscar Jogo</button>
-                    <p id="nomeJogo" class="mt-2"></p>
-                    <button type="button" id="confirmarDelecao" class="btn btn-danger mt-3" style="display: none;">Deletar</button>
-                </form>
-                <div id="erroMensagem" style="color: red; display: none;"></div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Data de Lançamento *</label>
+              <input type="date" name="dataLancamento" class="form-control bg-dark text-white border-secondary" required>
             </div>
-        
-            <script>
-                // Exibir o formulário de deletar jogo
-                document.getElementById('deletar-jogo').addEventListener('click', function () {
-                    const form = document.getElementById('formDeletarJogo');
-                    form.style.display = form.style.display === 'none' ? 'block' : 'none';
-                    document.getElementById('nomeJogo').innerText = '';
-                    document.getElementById('confirmarDelecao').style.display = 'none';
-                });
-            
-                // Variável global para armazenar o ID do jogo localmente
-                let idJogoLocal = null;
-
-                // Buscar o jogo pelo ID para exibir nome e permitir a exclusão
-                document.getElementById('buscarJogo').addEventListener('click', function () {
-                    const idJogo = document.getElementById('idJogo').value;
-
-                    if (!idJogo) {
-                        alert('Por favor, insira o ID do jogo.');
-                        return;
-                    }
-
-                    fetch(`/painel-adm/buscar-jogo/${idJogo}`, {
-                        method: 'GET',
-                        headers: { 'Content-Type': 'application/json' }
-                    })
-                    .then(response => {
-                        if (!response.ok) throw new Error('Erro ao buscar jogo.');
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (!data.nome) {
-                            alert('Jogo não encontrado.');
-                            return;
-                        }
-
-                        // Exibe o nome do jogo encontrado
-                        document.getElementById('nomeJogo').innerText = `Nome do Jogo: ${data.nome}`;
-                        // Mostra o botão de exclusão
-                        document.getElementById('confirmarDelecao').style.display = 'block';
-
-                        // Não é mais necessário, pois vamos pegar o ID diretamente do input
-                        // idJogoLocal = data.id;
-                    })
-                    .catch(error => {
-                        console.error('Erro:', error);
-                        alert('Erro ao buscar jogo.');
-                    });
-                });
-
-                // Confirmar a exclusão e realizar o pedido DELETE
-                document.getElementById('confirmarDelecao').addEventListener('click', function () {
-                    // Pegar o ID diretamente do input
-                    const idJogo = document.getElementById('idJogo').value;
-
-                    // Verificar se o ID foi fornecido
-                    if (!idJogo) {
-                        alert('ID do jogo não encontrado.');
-                        return;
-                    }
-
-                    console.log('ID do jogo antes de excluir:', idJogo);
-
-                    if (!confirm('Tem certeza que deseja excluir este jogo?')) return;
-
-                    // Enviar pedido DELETE para excluir o jogo
-                    fetch('/painel-adm/deletar-jogo', {
-                        method: 'DELETE',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ idJogo: idJogo }) // Passa o ID diretamente do input
-                    })
-                    .then(response => {
-                        // Checar se a resposta foi bem-sucedida
-                        if (!response.ok) {
-                            return response.json().then(errorData => {
-                                throw new Error(errorData.message || 'Erro ao excluir jogo');
-                            });
-                        }
-                        alert('Jogo excluído com sucesso!');
-                        document.getElementById('formDeletarJogo').reset();
-                        document.getElementById('nomeJogo').innerText = '';
-                        document.getElementById('confirmarDelecao').style.display = 'none';
-                    })
-                    .catch(error => {
-                        console.error('Erro:', error);
-                        alert('Erro ao excluir jogo: ' + error.message);
-                    });
-                });
-            </script>
-            
-            <div id="usuarios-container" style="display: none;">
-                <script>
-                    document.getElementById('mostrar-usuarios').addEventListener('click', function () {
-                        fetch('/painel-adm/mostrar-usuarios', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            }
-                        })
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error('Erro ao buscar usuários');
-                                }
-                                return response.json();
-                            })
-                            .then(data => {
-                                const container = document.getElementById('usuarios-container');
-                                container.innerHTML = ''; // Limpa o conteúdo anterior
-
-                                const table = document.createElement('table');
-                                const thead = document.createElement('thead');
-                                const tbody = document.createElement('tbody');
-
-                                // Cria o cabeçalho da tabela
-                                const headerRow = document.createElement('tr');
-                                headerRow.innerHTML = '<th>ID</th><th>Email</th><th>Nome</th><th>Status</th>'; // Adicione mais colunas conforme necessário
-                                thead.appendChild(headerRow);
-
-                                // Adiciona os usuários à tabela
-                                data.usuarios.forEach(usuario => {
-                                    const row = document.createElement('tr');
-                                    row.innerHTML = `<td>${usuario.id_usuario}</td><td>${usuario.email}</td><td>${usuario.nomeUsuario}</td><td>${usuario.status}</td>`; // Adicione mais colunas conforme necessário
-                                    tbody.appendChild(row);
-                                });
-
-                                table.appendChild(thead);
-                                table.appendChild(tbody);
-                                container.appendChild(table);
-                            })
-                            .catch(error => {
-                                console.error('Erro:', error);
-                                alert('Erro ao buscar usuários');
-                            });
-                    });
-                </script>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Preço (R$) *</label>
+              <input type="number" step="0.01" name="preco" class="form-control bg-dark text-white border-secondary" placeholder="Ex: 149.90" required>
             </div>
-            <div id="pedidos-container" style="display: none;">
-                <script>
-                    document.getElementById('mostrar-pedidos').addEventListener('click', function () {
-                        fetch('/painel-adm/mostrar-pedidos', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            }
-                        })
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error('Erro ao buscar usuários');
-                                }
-                                return response.json();
-                            })
-                            .then(data => {
-                                const container = document.getElementById('pedidos-container');
-                                container.innerHTML = ''; // Limpa o conteúdo anterior
-
-                                const table = document.createElement('table');
-                                const thead = document.createElement('thead');
-                                const tbody = document.createElement('tbody');
-
-                                // Cria o cabeçalho da tabela
-                                const headerRow = document.createElement('tr');
-                                headerRow.innerHTML = '<th>ID Pedido</th><th>ID Usuário</th><th>ID Endereço</th><th>Data do Pedido</th><th>Status</th><th>Total</th>'; // Adicione mais colunas conforme necessário
-                                thead.appendChild(headerRow);
-
-                                // Adiciona os usuários à tabela
-                                data.pedidos.forEach(pedido => {
-                                    const row = document.createElement('tr');
-                                    row.innerHTML = `<td>${pedido.id_pedido}</td><td>${pedido.id_usuario}</td><td>${pedido.id_endereco}</td><td>${pedido.data_pedido}</td><td>${pedido.status}</td><td>${pedido.total}</td>`; // Adicione mais colunas conforme necessário
-                                    tbody.appendChild(row);
-                                });
-
-                                table.appendChild(thead);
-                                table.appendChild(tbody);
-                                container.appendChild(table);
-                            })
-                            .catch(error => {
-                                console.error('Erro:', error);
-                                alert('Erro ao buscar pedidos');
-                            });
-                    });
-                </script>
-            </div>
-            <div id="jogos-container">
-                <br>
-                <form id="formJogo" action="/painel-adm/cadastrar-jogo" method="post" style="display: none"
-                    enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Nome do Jogo</label>
-                        <input type="text" name="nomeJogo" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o nome do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Desenvolvedora do Jogo</label>
-                        <input type="text" name="desenvolvedora" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a desenvolvedora do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Editora</label>
-                        <input type="text" name="editora" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a editora do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Data de Lançamento</label>
-                        <input type="date" name="dataLancamento" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a data de lançamento do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Preço do Jogo</label>
-                        <input type="number" name="preco" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o preço do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Categorias</label>
-                        <input type="text" name="categorias" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite as categorias do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Plataformas</label>
-                        <input type="text" name="plataformas" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite as plataformas do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Modo de Jogo</label>
-                        <input type="text" name="modoDeJogo" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o modo de jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Digite o(s) idioma(s) do jogo</label>
-                        <input type="text" name="idiomas" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o(s) idioma(s) do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Descrição do Jogo</label>
-                        <textarea class="form-control" name="descricao" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Sobre</label>
-                        <textarea class="form-control" name="sobre" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Requisitos do Sistema</label>
-                        <textarea class="form-control" name="requisitos" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <div class="form-group mt-3">
-                        <label for="imagemJogo">Imagem do jogo:</label>
-                        <label for="imagemJogo"
-                            style="background-color: #007bff; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer; display: inline-block;">
-                            Escolher Arquivo
-                        </label>
-                        <input class="d-none" accept="image/*" type="file" name="imagemJogo" id="imagemJogo">
-                    </div>
-                    <button type="submit" class="btn btn-primary mt-5">Cadastrar</button>
-                </form>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Categorias (separadas por vírgula) *</label>
+              <input type="text" name="categorias" class="form-control bg-dark text-white border-secondary" placeholder="Ex: RPG, Ação, Aventura" required>
             </div>
 
-
-            <div id="jogos-container">
-                <br>
-                <form id="formJogoAlterar" action="/painel-adm/alterar-jogo" method="post" style="display: none"
-                    enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Id do Jogo</label>
-                        <input type="number" name="idJogoAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o nome do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Nome do Jogo</label>
-                        <input type="text" name="nomeJogoAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o nome do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Desenvolvedora do Jogo</label>
-                        <input type="text" name="desenvolvedoraAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a desenvolvedora do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Editora</label>
-                        <input type="text" name="editoraAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a editora do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Data de Lançamento</label>
-                        <input type="date" name="dataLancamentoAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite a data de lançamento do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Preço do Jogo</label>
-                        <input type="number" name="precoAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o preço do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Categorias</label>
-                        <input type="text" name="categoriasAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite as categorias do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Plataformas</label>
-                        <input type="text" name="plataformasAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite as plataformas do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Modo de Jogo</label>
-                        <input type="text" name="modoDeJogoAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o modo de jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Digite o(s) idioma(s) do jogo</label>
-                        <input type="text" name="idiomasAlterar" class="form-control" id="exampleFormControlInput1"
-                            placeholder="Digite o(s) idioma(s) do jogo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Descrição do Jogo</label>
-                        <textarea class="form-control" name="descricaoAlterar" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Sobre</label>
-                        <textarea class="form-control" name="sobreAlterar" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlTextarea1">Requisitos do Sistema</label>
-                        <textarea class="form-control" name="requisitosAlterar" id="exampleFormControlTextarea1" rows="3"
-                            required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary mt-5">Alterar</button>
-                </form>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Plataformas *</label>
+              <input type="text" name="plataformas" class="form-control bg-dark text-white border-secondary" placeholder="Ex: PC, PlayStation, Xbox, Nintendo" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Modo de Jogo *</label>
+              <input type="text" name="modoDeJogo" class="form-control bg-dark text-white border-secondary" placeholder="Ex: Um jogador, Multiplayer" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Idiomas *</label>
+              <input type="text" name="idiomas" class="form-control bg-dark text-white border-secondary" placeholder="Ex: Português (BR), Inglês" required>
             </div>
 
-            <script>
-                document.getElementById('alterar-jogo').addEventListener('click', function () {
-                    let form = document.getElementById('formJogoAlterar');
-                    if (form.style.display === 'none') {
-                        form.style.display = 'block';
-                    } else {
-                        form.style.display = 'none';
-                    }
-                });
-            </script>
-            <script>
-                document.getElementById('cadastrar-jogo').addEventListener('click', function () {
-                    let form = document.getElementById('formJogo');
-                    if (form.style.display === 'none') {
-                        form.style.display = 'block';
-                    } else {
-                        form.style.display = 'none';
-                    }
-                });
-            </script>
-            <script>
-                document.getElementById('mostrar-usuarios').addEventListener('click', function () {
-                    let container = document.getElementById('usuarios-container');
-                    if (container.style.display === 'none') {
-                        container.style.display = 'block';
-                    } else {
-                        container.style.display = 'none';
-                    }
-                });
-            </script>
-            <script>
-                document.getElementById('mostrar-pedidos').addEventListener('click', function () {
-                    let container = document.getElementById('pedidos-container');
-                    if (container.style.display === 'none') {
-                        container.style.display = 'block';
-                    } else {
-                        container.style.display = 'none';
-                    }
-                });
-            </script>
-            <%- include('includes/footer.ejs') -%>
-        </body>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Resumo Curto (Sobre) *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="sobre" rows="2" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Requisitos do Sistema *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="requisitos" rows="2" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white-50">Descrição Completa do Jogo *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="descricao" rows="3" required></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label for="imagemJogo" class="form-label text-white-50">Imagem de Capa do Jogo (PNG/JPG)</label>
+              <input class="form-control bg-dark text-white border-secondary" accept="image/*" type="file" name="imagemJogo" id="imagemJogo">
+            </div>
+          </div>
+          <button type="submit" class="btn tajoia-panel-btn tajoia-btn-success mt-4">Salvar Novo Jogo</button>
+        </form>
+      </div>
+
+      <!-- 6. FORMULÁRIO DE ALTERAR JOGO -->
+      <div id="edit-container" class="p-4 rounded-4 border border-secondary mb-4 tajoia-card-panel" style="display: none;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h3 class="text-white mb-0">Alterar Dados de um Jogo</h3>
+          <div class="d-flex gap-2">
+            <input type="number" id="idBuscaAlterar" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="ID para carregar..." style="width: 160px;">
+            <button type="button" id="btnCarregarDadosAlterar" class="btn tajoia-panel-btn tajoia-btn-primary">Carregar Dados</button>
+          </div>
+        </div>
+
+        <form id="formJogoAlterar" action="/painel-adm/alterar-jogo" method="post" enctype="multipart/form-data">
+          <div class="row g-3">
+            <div class="col-md-2">
+              <label class="form-label text-white-50">ID do Jogo *</label>
+              <input type="number" name="idJogoAlterar" id="idJogoAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Nome do Jogo *</label>
+              <input type="text" name="nomeJogoAlterar" id="nomeJogoAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Desenvolvedora *</label>
+              <input type="text" name="desenvolvedoraAlterar" id="desenvolvedoraAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Editora *</label>
+              <input type="text" name="editoraAlterar" id="editoraAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Data de Lançamento *</label>
+              <input type="date" name="dataLancamentoAlterar" id="dataLancamentoAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white-50">Preço (R$) *</label>
+              <input type="number" step="0.01" name="precoAlterar" id="precoAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Categorias *</label>
+              <input type="text" name="categoriasAlterar" id="categoriasAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Plataformas *</label>
+              <input type="text" name="plataformasAlterar" id="plataformasAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Modo de Jogo *</label>
+              <input type="text" name="modoDeJogoAlterar" id="modoDeJogoAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Idiomas *</label>
+              <input type="text" name="idiomasAlterar" id="idiomasAlterar" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Resumo Curto (Sobre) *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="sobreAlterar" id="sobreAlterar" rows="2" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Requisitos do Sistema *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="requisitosAlterar" id="requisitosAlterar" rows="2" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white-50">Descrição Completa *</label>
+              <textarea class="form-control bg-dark text-white border-secondary" name="descricaoAlterar" id="descricaoAlterar" rows="3" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50">Nova Imagem de Capa (opcional)</label>
+              <input class="form-control bg-dark text-white border-secondary" accept="image/*" type="file" name="imagemJogo">
+            </div>
+          </div>
+          <button type="submit" class="btn tajoia-panel-btn tajoia-btn-success mt-4">Salvar Alterações</button>
+        </form>
+      </div>
+    </div>
+
+    <%- include('includes/footer.ejs') -%>
+    <script src="/js/painel-adm.js"></script>
+  </body>
 
 </html>

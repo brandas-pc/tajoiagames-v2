@@ -1,32 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <%- include('includes/head.ejs') -%>
-  <%- include('includes/header.ejs') -%>
 
-    <body>
-      <div class="loginADM">
-        <h1>LOGIN DE ADM</h1>
-        <form id="form1" class="form-group flex-wrap" action="/admin/login" method="POST">
-          <div class="form-input col-lg-12 my-4">
-            <input type="text" id="email" name="email" placeholder="Digite seu endereço de Email"
-              class="form-control mb-3 p-4" />
-            <input type="password" id="senha" placeholder="Digite sua Senha" class="form-control mb-3 p-4"
-              aria-describedby="passwordHelpBlock" name="senha" />
+  <body>
+    <%- include('includes/header.ejs') -%>
 
-            <label class="py-3 d-flex flex-wrap justify-content-between">
-              <div class="checkbox-wrapper-1">
-                <input id="example-1" type="checkbox" class="d-inline substituted" aria-hidden="false" />
-                <label class="label-body fs-5" for="example-1">Salvar Login</label>
+    <main class="flex-grow-1 d-flex align-items-center py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="p-4 p-md-5 rounded-4 tajoia-card-panel">
+              <div class="text-center mb-4">
+                <span class="tajoia-badge tajoia-badge-danger mb-2">ACESSO RESTRITO</span>
+                <h2 class="fw-bold text-white mb-1">Portal do Administrador</h2>
+                <p class="text-white-50 small mb-0">Gerenciamento de catálogo, clientes e pedidos</p>
               </div>
-            </label>
-            <div class="d-grid my-3">
-              <button class="btn btn-dark btn-lg rounded-1" type="submit" value="Entrar">Entrar</button>
+
+              <form action="/admin/login" method="POST" class="d-flex flex-column gap-3">
+                <div>
+                  <label class="form-label text-white-50 small fw-bold">E-mail Administrativo</label>
+                  <input type="email" name="email" placeholder="admin@tajoiagames.com" class="form-control" required />
+                </div>
+
+                <div>
+                  <label class="form-label text-white-50 small fw-bold">Senha</label>
+                  <input type="password" name="senha" placeholder="Digite sua senha" class="form-control" required />
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100 mt-2" type="submit">
+                  Acessar Painel ADM
+                </button>
+
+                <div class="p-3 rounded-3 mt-2 border border-secondary small text-white-50" style="background: rgba(0, 0, 0, 0.3);">
+                  <strong class="tajoia-text-gold d-block mb-1">Credenciais Padrão (Seed):</strong>
+                  <div>• E-mail: <code class="tajoia-text-gold">admin@tajoiagames.com</code></div>
+                  <div>• Senha: <code class="tajoia-text-gold">admin123</code></div>
+                </div>
+              </form>
             </div>
           </div>
-        </form>
+        </div>
       </div>
-      <%- include('includes/footer.ejs') -%>
-    </body>
+    </main>
+
+    <%- include('includes/footer.ejs') -%>
+  </body>
 
 </html>

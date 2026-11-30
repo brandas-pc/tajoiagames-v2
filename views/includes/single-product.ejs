@@ -1,268 +1,293 @@
-<section id="selling-product">
-  <div class="container my-md-5 py-5">
-    <div class="row g-md-5">
-      <div class="col-lg-6">
-        <div class="row">
-          <div class="col-md-12">
-            <!-- product-large-slider -->
-            <div
-              class="swiper product-large-slider swiper-fade swiper-initialized swiper-horizontal swiper-watch-progress swiper-backface-hidden productBorda">
-              <div class="swiper-wrapper" id="swiper-wrapper-b9f77bfc8d829687" aria-live="polite">
-                <div class="swiper-slide swiper-slide-visible swiper-slide-active text-center" role="group"
-                  aria-label="1 / 4">
-                  <img src="/images/product-<%= jogo.id_jogo %>-1.png" class="img product-img rounded" />
-                </div>
-                <div class="swiper-slide swiper-slide-next text-center" role="group" aria-label="2 / 4">
-                  <img src="/images/product-<%= jogo.id_jogo %>-2.png" class="img product-img rounded" />
-                </div>
-                <div class="swiper-slide" role="group" aria-label="3 / 4">
-                  <img src="/images/product-<%= jogo.id_jogo %>-3.png" class="img product-img rounded" />
-                </div>
-                <div class="swiper-slide" role="group" aria-label="4 / 4">
-                  <img src="/images/product-<%= jogo.id_jogo %>-4.png" class="img product-img rounded" />
-                </div>
-              </div>
-              <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
-            </div>
-          </div>
-          <div class="col-md-12 mt-2">
-            <!-- product-thumbnail-slider -->
-            <div thumbsslider=""
-              class="swiper product-thumbnail-slider swiper-initialized swiper-horizontal swiper-free-mode swiper-watch-progress swiper-backface-hidden swiper-thumbs p-2">
-              <div class="swiper-wrapper" id="swiper-wrapper-f4f3ae6edda6e024" aria-live="polite"
-                style="transform: translate3d(0px, 0px, 0px)">
-                <div class="swiper-slide swiper-slide-visible swiper-slide-active swiper-slide-thumb-active
-                  role="group" aria-label="1 / 4" style="width: 202.667px; margin-right: 8px">
-                  <img src="/images/product-<%= jogo.id_jogo %>-1.png" class="img-fluid rounded productBorda" />
-                </div>
-                <div class="swiper-slide swiper-slide-visible swiper-slide-next" role="group" aria-label="2 / 4"
-                  style="width: 202.667px; margin-right: 8px">
-                  <img src="/images/product-<%= jogo.id_jogo %>-2.png" class="img-fluid rounded productBorda" />
-                </div>
-                <div class="swiper-slide swiper-slide-visible" role="group" aria-label="3 / 4"
-                  style="width: 202.667px; margin-right: 8px">
-                  <img src="/images/product-<%= jogo.id_jogo %>-3.png" class="img-fluid rounded productBorda" />
-                </div>
-                <div class="swiper-slide" role="group" aria-label="4 / 4" style="width: 202.667px; margin-right: 8px">
-                  <img src="/images/product-<%= jogo.id_jogo %>-4.png" class="img-fluid rounded productBorda" />
-                </div>
-              </div>
-              <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6 mt-5">
-        <div class="product-info">
-          <div class="element-header">
-            <h2 itemprop="name" class="display-6 fw-bold">
-              <%= jogo.nome %>
-            </h2>
-            <div class="rating-container d-flex gap-0 align-items-center">
-              <span class="rating secondary-font">
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                5.0</span>
-            </div>
-          </div>
-          <div class="product-price pt-3 pb-3">
-            <strong class="text-primary display-6 fw-bold">R$ <%= jogo.preco %></strong>
-          </div>
-          <p class="text-start text-break fw-medium lh-base mb-3">
-            <%= jogo.Sobre %>
-          </p>
-          <hr />
-          <div class="cart-wrapper">
-            <div class="color-options product-select">
-              <div class="color-toggle pt-2" data-option-index="0">
-                <h5 class="item-title fw-bold">Categorias:</h5>
-                <ul class="select-list list-unstyled d-flex">
-                  <% let categoriasArray=jogo.Categorias.split(","); %>
-                    <% categoriasArray.forEach(categoria=> { %>
-                      <li class="select-item pe-3" data-val="categorias" title="categorias">
-                        <a href="#" class="btn btn-light text-uppercase">
-                          <%= categoria %>
-                        </a>
-                      </li>
-                      <% }) %>
-                </ul>
-              </div>
-            </div>
-            <div class="swatch product-select pt-3" data-option-index="1">
-              <h5 class="item-title fw-bold">Plataforma:</h5>
-              <ul class="select-list list-unstyled d-flex">
-                <% let plataformasArray=jogo.Plataforma.split(","); %>
-                  <% plataformasArray.forEach(plataforma=> { %>
-                    <li class="select-item pe-3" data-val="plataformas" title="plataformas">
-                      <a href="#" class="btn btn-light text-uppercase">
-                        <%= plataforma %>
-                      </a>
-                    </li>
-                    <% }) %>
-              </ul>
-            </div>
-            <div class="pt-2">
-              <div class="d-flex flex-wrap pt-4">
-                <a href="#" class="btn-cart me-3 px-4 pt-3 pb-3">
-                  <h5 class="text-uppercase m-0 fw-bold">Comprar</h5>
-                </a>
-                <a href="javascript:void(0)" class="btn-wishlist px-4 pt-3">
-                  <iconify-icon icon="fluent:heart-28-filled" class="fs-5"></iconify-icon>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr class="mt-4" />
-        <div class="meta-product">
-          <div class="meta-item d-flex align-items-baseline">
-            <h5 class="item-title fw-bold no-margin pe-2">Modo de jogo:</h5>
-            <ul class="select-list list-unstyled d-flex">
-              <li data-value="S" class="select-item fw-bold">
-                <%= jogo.Modo_de_jogo %>
-              </li>
-            </ul>
-          </div>
-          <div class="meta-item d-flex align-items-baseline">
-            <h5 class="item-title fw-bold no-margin pe-2">Idiomas:</h5>
-            <ul class="select-list list-unstyled d-flex">
-              <li data-value="S" class="select-item fw-bold">
-                <%= jogo.Idioma %>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="product-info-tabs py-md-5">
+<section id="selling-product" class="py-5">
   <div class="container">
-    <div class="row">
-      <div class="d-flex flex-column flex-md-row align-items-start gap-5">
-        <div class="nav flex-row flex-wrap flex-md-column nav-pills me-3 col-lg-3" id="v-pills-tab" role="tablist"
-          aria-orientation="vertical">
-          <button class="nav-link fs-5 mb-2 text-start active text-white" id="v-pills-description-tab"
-            data-bs-toggle="pill" data-bs-target="#v-pills-description" type="button" role="tab"
-            aria-controls="v-pills-description" aria-selected="true" tabindex="-1">
-            Descrição
-          </button>
-          <button class="nav-link fs-5 mb-2 text-start text-white" id="v-pills-additional-tab" data-bs-toggle="pill"
-            data-bs-target="#v-pills-additional" type="button" role="tab" aria-controls="v-pills-additional"
-            aria-selected="false" tabindex="-1">
-            Requisitos de Sistema
-          </button>
-          <button class="nav-link fs-5 mb-2 text-start text-white" id="v-pills-reviews-tab" data-bs-toggle="pill"
-            data-bs-target="#v-pills-reviews" type="button" role="tab" aria-controls="v-pills-reviews"
-            aria-selected="false" tabindex="-1">
-            Avaliações
-          </button>
-        </div>
-        <div class="tab-content" id="v-pills-tabContent">
-          <div class="tab-pane fade active show" id="v-pills-description" role="tabpanel"
-            aria-labelledby="v-pills-description-tab" tabindex="0">
-            <h2>Descrição do Produto</h2>
-            <p>
-              <%= jogo.descricao %>
-            </p>
-          </div>
-          <div class="tab-pane fade" id="v-pills-additional" role="tabpanel" aria-labelledby="v-pills-additional-tab"
-            tabindex="0">
-            <h2>Requisitos Mínimos</h2>
-            <p>
-              <%= jogo.Requisitos_de_Sistema %>
-            </p>
-          </div>
-          <div class="tab-pane fade" id="v-pills-reviews" role="tabpanel" aria-labelledby="v-pills-reviews-tab"
-            tabindex="0">
-            <div class="review-box d-flex flex-wrap">
-              <% console.log(jogo.nome) %>
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+        <li class="breadcrumb-item"><a href="/#foodies" class="text-white-50">Catálogo</a></li>
+        <li class="breadcrumb-item active text-primary fw-bold" aria-current="page"><%= jogo.nome %></li>
+      </ol>
+    </nav>
 
-            <div class="col-lg-6 d-flex flex-wrap gap-3">
-              <div class="col-md-8">
-                <div class="review-content">
-                  <div class="rating-container d-flex align-items-center">
-                    <div class="rating" data-rating="1">
-                      <svg width="24" height="24" class="text-primary">
-                        <use xlink:href="#star-solid"></use>
-                      </svg>
-                    </div>
-                    <div class="rating" data-rating="2">
-                      <svg width="24" height="24" class="text-primary">
-                        <use xlink:href="#star-solid"></use>
-                      </svg>
-                    </div>
-                    <div class="rating" data-rating="3">
-                      <svg width="24" height="24" class="text-primary">
-                        <use xlink:href="#star-solid"></use>
-                      </svg>
-                    </div>
-                    <div class="rating" data-rating="4">
-                      <svg width="24" height="24" class="text-secondary">
-                        <use xlink:href="#star-solid"></use>
-                      </svg>
-                    </div>
-                    <div class="rating" data-rating="5">
-                      <svg width="24" height="24" class="text-secondary">
-                        <use xlink:href="#star-solid"></use>
-                      </svg>
-                    </div>
-                    <span class="rating-count">(3.5)</span>
-                  </div>
-                  <div class="review-header">
-                    <span class="author-name"><%= jogo.nomeUsuario %></span>
-                    <span class="review-date">– <%= jogo.data_review %> </span>
-                  </div>
-                  <p>
-                    <%= jogo.comentario %>
-                  </p>
+    <div class="row g-4 align-items-start">
+      <!-- GALERIA DO PRODUTO -->
+      <div class="col-lg-6">
+        <div class="product-gallery-card">
+          <div class="swiper product-large-slider">
+            <div class="swiper-wrapper">
+              <% for (let imgIdx = 1; imgIdx <= 4; imgIdx++) { %>
+                <div class="swiper-slide text-center">
+                  <img
+                    src="/images/product-<%= jogo.id_jogo %>-<%= imgIdx %>.png"
+                    onerror="this.onerror=null; this.src='/<%= jogo.imagem %>';"
+                    class="product-img"
+                    alt="<%= jogo.nome %> - Screenshot <%= imgIdx %>" />
                 </div>
-              </div>
+              <% } %>
             </div>
-              <% console.log(jogo.comentario) %>
+          </div>
+
+          <div thumbsslider="" class="swiper product-thumbnail-slider mt-3">
+            <div class="swiper-wrapper">
+              <% for (let imgIdx = 1; imgIdx <= 4; imgIdx++) { %>
+                <div class="swiper-slide">
+                  <img
+                    src="/images/product-<%= jogo.id_jogo %>-<%= imgIdx %>.png"
+                    onerror="this.onerror=null; this.src='/<%= jogo.imagem %>';"
+                    class="product-thumb-img"
+                    alt="<%= jogo.nome %> - Miniatura <%= imgIdx %>" />
+                </div>
+              <% } %>
             </div>
-            <% if (req.session.userId) { %> 
-              <div class="add-review mt-5">
-                  <h3>Adicione uma avaliação</h3>
-                  <p>
-                      Seu endereço de email não será publicado. Os campos obrigatórios estão marcados com *
-                  </p>
-                  <form id="form" class="form-group" method="post" action="avaliar">
-                    <input type="hidden" name="id_jogo" value="<%= jogo.id_jogo %>" /> 
-                    <input type="hidden" name="nome" value="<%= jogo.nome %>" /> 
-                    <input type="hidden" name="nomeUsuario" value="<%= jogo.nomeUsuario %>" /> 
-                      <div class="pb-3">
-                          <div class="review-rating">
-                              <span>Sua nota *</span>
-                              <div class="rating-container d-flex align-items-center">
-                                  <span class="rating secondary-font">
-                                      <iconify-icon icon="clarity:star-solid" class="text-primary me-2"></iconify-icon>
-                                      <iconify-icon icon="clarity:star-solid" class="text-primary me-2"></iconify-icon>
-                                      <iconify-icon icon="clarity:star-solid" class="text-primary me-2"></iconify-icon>
-                                      <iconify-icon icon="clarity:star-solid" class="text-primary me-2"></iconify-icon>
-                                      <iconify-icon icon="clarity:star-solid" class="text-primary me-2"></iconify-icon>
-                                      (5.0)</span>
-                              </div>
-                          </div>
-                      </div>
-                      <div class="pb-3">
-                          <label>Sua Avaliação</label>
-                          <textarea name="comentario" class="form-control" placeholder="Escreva sua avaliação aqui*"></textarea>
-                      </div>
-                      <button type="submit" name="submit" class="btn btn-dark btn-large text-uppercase w-100 mt-4">
-                          Enviar
-                      </button>
-                  </form>
-              </div>
-          <% } else { %>
-              <p>Por favor, <a href="/login" style="color: red">faça login</a> para adicionar uma avaliação.</p>
-          <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALHES E COMPRA -->
+      <div class="col-lg-6">
+        <div class="product-details-panel">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="tajoia-badge tajoia-badge-danger"><%= jogo.desenvolvedor %></span>
+            <span class="tajoia-badge tajoia-badge-info"><%= jogo.editora %></span>
+            <span class="tajoia-badge tajoia-badge-success">Chave Digital Oficial</span>
+          </div>
+
+          <h1 class="display-5 fw-bold mb-2"><%= jogo.nome %></h1>
+
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <% const notaMedia = Number(typeof mediaRating !== 'undefined' ? mediaRating : 5); %>
+            <div class="d-flex align-items-center gap-1 tajoia-text-gold">
+              <% for (let s = 1; s <= 5; s++) { %>
+                <iconify-icon icon="clarity:star-solid" class="<%= s <= Math.round(notaMedia) ? 'tajoia-text-gold' : 'text-secondary' %>"></iconify-icon>
+              <% } %>
+              <strong class="ms-1"><%= notaMedia.toFixed(1) %></strong>
+            </div>
+            <span class="text-white-50 small">(<%= typeof reviews !== 'undefined' ? reviews.length : 0 %> avaliação(ões) de clientes)</span>
+          </div>
+
+          <div class="p-3 rounded-3 mb-3 d-flex align-items-center justify-content-between" style="background: rgba(242, 46, 82, 0.1); border: 1px solid rgba(242, 46, 82, 0.3);">
+            <div>
+              <small class="text-white-50 d-block">Preço Especial Digital</small>
+              <strong class="display-6 fw-bold text-white">R$ <%= formatCurrency(jogo.preco) %></strong>
+            </div>
+            <div class="text-end">
+              <span class="tajoia-badge tajoia-badge-success mb-1">Em Estoque</span>
+              <small class="text-white-50 d-block">Envio imediato via Painel</small>
+            </div>
+          </div>
+
+          <p class="text-white-50 mb-4"><%= jogo.Sobre %></p>
+
+          <!-- Categorias e Plataformas -->
+          <div class="mb-3">
+            <small class="text-white-50 text-uppercase fw-bold d-block mb-2">Categorias</small>
+            <div class="d-flex flex-wrap gap-2">
+              <% (jogo.Categorias || '').split(',').forEach(categoria => { %>
+                <% if (categoria.trim()) { %>
+                  <a href="/?categoria=<%= encodeURIComponent(categoria.trim()) %>#foodies" class="tag-chip">
+                    <%= categoria.trim() %>
+                  </a>
+                <% } %>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <small class="text-white-50 text-uppercase fw-bold d-block mb-2">Plataformas Compatíveis</small>
+            <div class="d-flex flex-wrap gap-2">
+              <% (jogo.Plataforma || '').split(',').forEach(plataforma => { %>
+                <% if (plataforma.trim()) { %>
+                  <a href="/?categoria=<%= encodeURIComponent(plataforma.trim()) %>#foodies" class="tag-chip">
+                    <iconify-icon icon="mdi:gamepad-variant-outline" class="me-1 text-primary"></iconify-icon>
+                    <%= plataforma.trim() %>
+                  </a>
+                <% } %>
+              <% }) %>
+            </div>
+          </div>
+
+          <!-- Botões de Compra e Favorito -->
+          <% const isWished = (typeof wishlistIds !== 'undefined' && wishlistIds.includes(Number(jogo.id_jogo))); %>
+          <div class="d-flex gap-2 mb-4">
+            <form action="/adicionar-no-carrinho" method="POST" class="flex-grow-1 m-0">
+              <input type="hidden" name="idJogo" value="<%= jogo.id_jogo %>" />
+              <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                <iconify-icon icon="mdi:cart-plus" class="fs-4"></iconify-icon>
+                Adicionar ao Carrinho
+              </button>
+            </form>
+            <a
+              href="javascript:void(0)"
+              class="btn-wishlist <%= isWished ? 'btn-wishlist-ativo' : '' %>"
+              style="width: 54px; height: 54px;"
+              data-id="<%= jogo.id_jogo %>"
+              title="Salvar nos Favoritos">
+              <iconify-icon icon="fluent:heart-28-filled" class="fs-4"></iconify-icon>
+            </a>
+          </div>
+
+          <!-- Metadados Técnicos -->
+          <div class="row g-2 pt-3 border-top border-secondary">
+            <div class="col-sm-4">
+              <small class="text-white-50 d-block">Modo de Jogo</small>
+              <strong class="small text-white"><%= jogo.Modo_de_jogo %></strong>
+            </div>
+            <div class="col-sm-4">
+              <small class="text-white-50 d-block">Idiomas</small>
+              <strong class="small text-white"><%= jogo.Idioma %></strong>
+            </div>
+            <div class="col-sm-4">
+              <small class="text-white-50 d-block">Lançamento</small>
+              <strong class="small text-white"><%= jogo.data_lancamento %></strong>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ABAS DE DESCRIÇÃO, REQUISITOS E AVALIAÇÕES -->
+<section class="product-info-tabs py-4">
+  <div class="container">
+    <div class="p-4 p-md-5 rounded-4 tajoia-card-panel">
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div class="nav flex-column nav-pills gap-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button class="nav-link text-start active" id="v-pills-description-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-description" type="button" role="tab">
+              <iconify-icon icon="mdi:text-box-outline" class="me-2"></iconify-icon>
+              Descrição Completa
+            </button>
+            <button class="nav-link text-start" id="v-pills-additional-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-additional" type="button" role="tab">
+              <iconify-icon icon="mdi:desktop-tower-monitor" class="me-2"></iconify-icon>
+              Requisitos de Sistema
+            </button>
+            <button class="nav-link text-start" id="v-pills-reviews-tab" data-bs-toggle="pill"
+              data-bs-target="#v-pills-reviews" type="button" role="tab">
+              <iconify-icon icon="mdi:star-outline" class="me-2"></iconify-icon>
+              Avaliações (<%= typeof reviews !== 'undefined' ? reviews.length : 0 %>)
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="tab-content" id="v-pills-tabContent">
+            <div class="tab-pane fade active show" id="v-pills-description" role="tabpanel">
+              <h3 class="mb-3">Sobre <%= jogo.nome %></h3>
+              <p class="text-white-50 fs-5 lh-lg mb-0"><%= jogo.descricao %></p>
+            </div>
+
+            <div class="tab-pane fade" id="v-pills-additional" role="tabpanel">
+              <h3 class="mb-3">Requisitos Mínimos & Recomendados</h3>
+              <div class="p-3 rounded-3 border border-secondary" style="background: rgba(0,0,0,0.25);">
+                <p class="text-white-50 fs-6 lh-lg mb-0"><%= jogo.Requisitos_de_Sistema %></p>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="v-pills-reviews" role="tabpanel">
+              <h3 class="mb-4">Avaliações da Comunidade</h3>
+
+              <div class="d-flex flex-column gap-3 mb-4">
+                <% if (typeof reviews !== 'undefined' && reviews.length > 0) { %>
+                  <% reviews.forEach(rev => { %>
+                    <div class="p-3 rounded-3 border border-secondary" style="background: rgba(0, 0, 0, 0.25);">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                        <div>
+                          <strong class="text-white"><%= rev.nomeUsuario || 'Jogador TaJoia' %></strong>
+                          <span class="text-white-50 ms-2 small">• <%= rev.data_review %></span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 tajoia-text-gold">
+                          <% for (let st = 1; st <= 5; st++) { %>
+                            <iconify-icon icon="clarity:star-solid" class="<%= st <= Number(rev.rating || 5) ? 'tajoia-text-gold' : 'text-secondary' %>"></iconify-icon>
+                          <% } %>
+                          <span class="ms-1 fw-bold small">(<%= Number(rev.rating || 5).toFixed(1) %>)</span>
+                        </div>
+                      </div>
+                      <p class="mb-0 text-white-50"><%= rev.comentario %></p>
+                    </div>
+                  <% }) %>
+                <% } else { %>
+                  <p class="text-white-50">Este jogo ainda não possui avaliações. Seja o primeiro a avaliar!</p>
+                <% } %>
+              </div>
+
+              <% if (user) { %>
+                <div class="p-4 rounded-3 border border-secondary" style="background: rgba(0, 0, 0, 0.2);">
+                  <h4 class="mb-2">Publicar uma Avaliação</h4>
+                  <p class="text-white-50 small mb-3">
+                    Avaliando como <strong class="text-white"><%= user.nome %></strong>
+                  </p>
+                  <form method="post" action="/single-product/avaliar" class="row g-3">
+                    <input type="hidden" name="id_jogo" value="<%= jogo.id_jogo %>" />
+                    <input type="hidden" name="nome" value="<%= jogo.nome %>" />
+
+                    <div class="col-md-5">
+                      <label class="form-label text-white-50 small fw-bold">Nota</label>
+                      <select name="rating" class="form-select">
+                        <option value="5" selected>★★★★★ (5.0 - Excelente)</option>
+                        <option value="4">★★★★☆ (4.0 - Muito Bom)</option>
+                        <option value="3">★★★☆☆ (3.0 - Bom)</option>
+                        <option value="2">★★☆☆☆ (2.0 - Regular)</option>
+                        <option value="1">★☆☆☆☆ (1.0 - Ruim)</option>
+                      </select>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label text-white-50 small fw-bold">Seu Comentário *</label>
+                      <textarea name="comentario" rows="3" class="form-control" placeholder="Conte sua experiência com o jogo..." required></textarea>
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">
+                        Enviar Avaliação
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              <% } else { %>
+                <div class="p-3 rounded-3 border border-secondary">
+                  <p class="mb-0 text-white-50">
+                    Para publicar sua avaliação, <a href="/login" class="text-primary fw-bold text-decoration-underline">faça login na sua conta</a>.
+                  </p>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOGOS RELACIONADOS -->
+<% if (typeof relacionados !== 'undefined' && relacionados.length > 0) { %>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold mb-4">Você Também Pode Gostar</h3>
+    <div class="row g-4">
+      <% relacionados.forEach(rel => { %>
+        <div class="col-sm-6 col-md-3">
+          <div class="game-product-card">
+            <a href="/single-product/<%= encodeURIComponent(rel.nome) %>" class="game-card-media d-block">
+              <img src="/<%= rel.imagem %>" class="game-card" alt="<%= rel.nome %>" />
+            </a>
+            <div class="game-card-content">
+              <a href="/single-product/<%= encodeURIComponent(rel.nome) %>">
+                <h4 class="game-card-title text-truncate"><%= rel.nome %></h4>
+              </a>
+              <div class="game-card-price mb-2">
+                <span>R$</span><%= formatCurrency(rel.preco) %>
+              </div>
+              <a href="/single-product/<%= encodeURIComponent(rel.nome) %>" class="btn btn-outline-light btn-sm w-100">
+                Ver Detalhes
+              </a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>

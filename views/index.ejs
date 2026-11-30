@@ -3,13 +3,14 @@
 
 <%- include('includes/head.ejs') -%>
 
-  <body style="background-color: #070819;">
-
+  <body>
     <%- include('includes/header') %>
 
+    <main class="flex-grow-1">
       <%- include(`includes/${conteudo}`) %>
+    </main>
 
-        <%- include('includes/footer') %>
+    <%- include('includes/footer') %>
   </body>
 
 </html>

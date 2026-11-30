@@ -1,58 +1,54 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <%- include('includes/head.ejs') -%>
+
+  <body>
     <%- include('includes/header.ejs') -%>
 
-        <body>
-            <h1>Seja bem-vindo!</h1>
-            <button id="mostrar-pedidos">Mostrar Pedidos</button>
-            <div id="usuarios-container">
-                <script>
-                    document.getElementById('mostrar-pedidos').addEventListener('click', function () {
-                        fetch('/logar/mostrar-pedidos', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            }
-                        })
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error('Erro ao buscar usuários');
-                                }
-                                return response.json();
-                            })
-                            .then(data => {
-                                const container = document.getElementById('usuarios-container');
-                                container.innerHTML = ''; // Limpa o conteúdo anterior
+    <div class="container my-5 py-3">
+      <!-- Card Superior do Perfil do Cliente -->
+      <div class="p-4 rounded-4 border border-secondary mb-4 tajoia-header-client">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-7">
+            <span class="tajoia-badge tajoia-badge-info mb-2">CONTA DE CLIENTE</span>
+            <h1 class="text-white fw-bold mb-1">Olá, <%= user ? user.nome : 'Jogador' %>! 🎮</h1>
+            <p class="text-white-50 mb-0">E-mail cadastrado: <strong class="text-white"><%= user ? user.email : '' %></strong></p>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end align-items-center gap-2">
+            <a href="/#foodies" class="btn tajoia-panel-btn tajoia-btn-primary">
+              <iconify-icon icon="mdi:gamepad-variant-outline" class="fs-5"></iconify-icon>
+              Explorar Loja
+            </a>
+            <button id="mostrar-pedidos" type="button" class="btn tajoia-panel-btn tajoia-btn-dark">
+              <iconify-icon icon="mdi:refresh" class="fs-5"></iconify-icon>
+              Atualizar Pedidos
+            </button>
+            <a href="/logout" class="btn tajoia-panel-btn tajoia-btn-danger">
+              <iconify-icon icon="mdi:logout" class="fs-5"></iconify-icon>
+              Sair da Conta
+            </a>
+          </div>
+        </div>
+      </div>
 
-                                const table = document.createElement('table');
-                                const thead = document.createElement('thead');
-                                const tbody = document.createElement('tbody');
+      <!-- Seção de Histórico de Compras -->
+      <div class="p-4 rounded-4 border border-secondary tajoia-card-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <div>
+            <h3 class="text-white fw-bold mb-1">Histórico de Compras & Chaves Digitais</h3>
+            <p class="text-white-50 small mb-0">Todos os seus jogos adquiridos e suas respectivas chaves de ativação</p>
+          </div>
+          <span id="pedidos-count" class="tajoia-badge tajoia-badge-warning">Carregando...</span>
+        </div>
 
-                                // Cria o cabeçalho da tabela
-                                const headerRow = document.createElement('tr');
-                                headerRow.innerHTML = '<th>ID Pedido</th><th>ID Usuário</th><th>ID Endereço</th><th>Data do Pedido</th><th>Status</th><th>Total</th>'; // Adicione mais colunas conforme necessário
-                                thead.appendChild(headerRow);
+        <div id="usuarios-container" class="table-responsive">
+          <p class="text-white-50 py-3">Carregando seus pedidos...</p>
+        </div>
+      </div>
+    </div>
 
-                                // Adiciona os usuários à tabela
-                                data.pedidos.forEach(pedido => {
-                                    const row = document.createElement('tr');
-                                    row.innerHTML = `<td>${pedido.id_pedido}</td><td>${pedido.id_usuario}</td><td>${pedido.id_endereco}</td><td>${pedido.data_pedido}</td><td>${pedido.status}</td><td>${pedido.total}</td>`; // Adicione mais colunas conforme necessário
-                                    tbody.appendChild(row);
-                                });
-
-                                table.appendChild(thead);
-                                table.appendChild(tbody);
-                                container.appendChild(table);
-                            })
-                            .catch(error => {
-                                console.error('Erro:', error);
-                                alert('Erro ao buscar pedidos');
-                            });
-                    });
-                </script>
-            </div>
-            <%- include('includes/footer.ejs') -%>
-        </body>
+    <%- include('includes/footer.ejs') -%>
+    <script src="/js/painel-cliente.js"></script>
+  </body>
 
 </html>

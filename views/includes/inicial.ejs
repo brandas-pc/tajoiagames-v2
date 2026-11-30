@@ -1,102 +1,137 @@
-<section id="banner" class="banner-background">
+<!-- 1. HERO BANNER PRINCIPAL -->
+<section id="banner">
   <div class="container">
     <div class="swiper main-swiper">
       <div class="swiper-wrapper">
 
-        <div class="swiper-slide py-5">
-          <div class="row banner-content align-items-center">
-            <div class="img-wrapper col-md-5">
-              <img src="images/game-1.png" class="img-fluid borda">
+        <!-- Slide 1 -->
+        <div class="swiper-slide py-2">
+          <div class="hero-slide-card">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7 order-2 order-lg-1">
+                <span class="hero-badge">
+                  <iconify-icon icon="mdi:fire"></iconify-icon>
+                  Catálogo Oficial TaJoia Games
+                </span>
+                <h1 class="banner-title">
+                  Os melhores jogos <span class="banner-color">você encontra aqui!</span>
+                </h1>
+                <p class="text-white-50 fs-5 mb-4">
+                  Chaves originais para PC, PlayStation, Xbox e Nintendo Switch com ativação imediata e os menores preços do Brasil.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="#foodies" class="btn btn-primary btn-lg">
+                    Explorar Catálogo
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                      <use xlink:href="#arrow-right"></use>
+                    </svg>
+                  </a>
+                  <a href="#clothing" class="btn btn-outline-light btn-lg">
+                    Mais Vendidos
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 order-1 order-lg-2 text-center">
+                <img src="/images/game-1.png" class="img-fluid hero-img" alt="Destaque TaJoia Games" />
+              </div>
             </div>
-            <div class="content-wrapper col-md-7 p-5 mb-5">
-              <h2 class="banner-title display-1 fw-normal">Os melhores jogos<span class="banner-color"> você
-                  encontra aqui!</span>
-              </h2>
-              <a href="javascript:void(0)"
-                class="btn btn-outline-danger btn-lg text-uppercase fs-4 rounded-1 banner-color">
-                Compre Agora
-                <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-                  <use xlink:href="#arrow-right"></use>
-                </svg></a>
-            </div>
-
           </div>
         </div>
-        <div class="swiper-slide py-5">
-          <div class="row banner-content align-items-center">
-            <div class="img-wrapper col-md-5">
-              <img src="images/game-2.png" class=" borda" style="width: 100%; margin-top: 10%; margin-left: 10%;">
-            </div>
-            <div class="content-wrapper col-md-7 p-5 mb-5">
-              <h2 class="banner-title display-1 fw-normal">Loja 100%<br><span class="banner-color">Oficial &
-                  Segura!</span>
-              </h2>
-              <a href="javascript:void(0)"
-                class="btn btn-outline-danger btn-lg text-uppercase fs-4 rounded-1 banner-color">
-                Venha Conferir
-                <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-                  <use xlink:href="#arrow-right"></use>
-                </svg></a>
-            </div>
 
+        <!-- Slide 2 -->
+        <div class="swiper-slide py-2">
+          <div class="hero-slide-card">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7 order-2 order-lg-1">
+                <span class="hero-badge">
+                  <iconify-icon icon="mdi:shield-check"></iconify-icon>
+                  Entrega Digital Instantânea
+                </span>
+                <h2 class="banner-title">
+                  Loja 100% <span class="banner-color">Oficial & Segura!</span>
+                </h2>
+                <p class="text-white-50 fs-5 mb-4">
+                  Pague com PIX ou Cartão e receba sua chave de ativação diretamente no seu painel de cliente em segundos.
+                </p>
+                <a href="#foodies" class="btn btn-primary btn-lg">
+                  Conferir Jogos
+                  <svg width="20" height="20" viewBox="0 0 24 24">
+                    <use xlink:href="#arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+              <div class="col-lg-5 order-1 order-lg-2 text-center">
+                <img src="/images/game-2.png" class="img-fluid hero-img" alt="Loja Segura" />
+              </div>
+            </div>
           </div>
         </div>
-        <div class="swiper-slide py-5">
-          <div class="row banner-content align-items-center">
-            <div class="img-wrapper col-md-5">
-              <img src="images/game-3.png" class="img borda" style="width: 130%; margin-top: 20%;">
-            </div>
-            <div class="content-wrapper col-md-7 p-5 mb-5" style="margin-top: 10%;">
-              <h2 class="banner-title display-1 fw-normal">Jogos grátis<br><span class="banner-color">Venha
-                  conferir!</span>
-              </h2>
-              <a href="javascript:void(0)"
-                class="btn btn-outline-danger btn-lg text-uppercase fs-4 rounded-1 banner-color">
-                Resgate Agora
-                <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-                  <use xlink:href="#arrow-right"></use>
-                </svg></a>
-            </div>
 
+        <!-- Slide 3 -->
+        <div class="swiper-slide py-2">
+          <div class="hero-slide-card">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7 order-2 order-lg-1">
+                <span class="hero-badge">
+                  <iconify-icon icon="mdi:tag-multiple"></iconify-icon>
+                  Descontos Especiais
+                </span>
+                <h2 class="banner-title">
+                  Ofertas Imperdíveis <span class="banner-color">abaixo de R$ 50!</span>
+                </h2>
+                <p class="text-white-50 fs-5 mb-4">
+                  Clássicos premiados como The Witcher 3, Hollow Knight, Stardew Valley e Terraria com preços especiais.
+                </p>
+                <a href="/?ate=50#foodies" class="btn btn-primary btn-lg">
+                  Ver Promoções
+                  <svg width="20" height="20" viewBox="0 0 24 24">
+                    <use xlink:href="#arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+              <div class="col-lg-5 order-1 order-lg-2 text-center">
+                <img src="/images/game-3.png" class="img-fluid hero-img" alt="Ofertas Especiais" />
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
-
-      <div class="swiper-pagination mb-5"></div>
-
+      <div class="swiper-pagination position-relative mt-4"></div>
     </div>
   </div>
 </section>
 
-<section id="categories">
-  <div class="container my-3 py-5">
-    <div class="row my-5">
-      <div class="col text-center">
-        <a href="javascript:void(0)" class="categories-item">
+<!-- 2. ATALHOS DE CATEGORIAS -->
+<section id="categories" class="py-4">
+  <div class="container">
+    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-5">
+      <div class="col">
+        <a href="/?categoria=Indie#foodies" class="category-card">
           <iconify-icon class="category-icon" icon="ph:android-logo-bold"></iconify-icon>
-          <h5>Celular</h5>
+          <h5>Indie & Casual</h5>
         </a>
       </div>
-      <div class="col text-center">
-        <a href="javascript:void(0)" class="categories-item">
+      <div class="col">
+        <a href="/?categoria=Mundo Aberto#foodies" class="category-card">
           <iconify-icon class="category-icon" icon="ph:virtual-reality"></iconify-icon>
-          <h5>Realidade Virtual</h5>
+          <h5>Mundo Aberto</h5>
         </a>
       </div>
-      <div class="col text-center">
-        <a href="javascript:void(0)" class="categories-item">
+      <div class="col">
+        <a href="/?categoria=Multiplayer#foodies" class="category-card">
           <iconify-icon class="category-icon" icon="ph:user-plus-bold"></iconify-icon>
           <h5>Multiplayer</h5>
         </a>
       </div>
-      <div class="col text-center">
-        <a href="javascript:void(0)" class="categories-item">
+      <div class="col">
+        <a href="/?categoria=PC#foodies" class="category-card">
           <iconify-icon class="category-icon" icon="mdi:steam"></iconify-icon>
           <h5>Steam / PC</h5>
         </a>
       </div>
-      <div class="col text-center">
-        <a href="javascript:void(0)" class="categories-item">
+      <div class="col">
+        <a href="/?categoria=PlayStation#foodies" class="category-card">
           <iconify-icon class="category-icon" icon="bi:controller"></iconify-icon>
           <h5>Consoles</h5>
         </a>
@@ -105,305 +140,368 @@
   </div>
 </section>
 
-<section id="clothing" class="my-5 overflow-hidden">
-  <div class="container pb-5">
-
-    <div class="section-header d-md-flex justify-content-between align-items-center mb-4">
-      <h2 class="display-3 fw-normal">Mais Vendidos</h2>
+<!-- 3. CARROSSEL DE MAIS VENDIDOS -->
+<% const listaMaisVendidos = (typeof maisVendidos !== 'undefined' && maisVendidos.length > 0) ? maisVendidos : jogos.slice(0, 6); %>
+<% if (listaMaisVendidos.length > 0) { %>
+<section id="clothing" class="py-5 overflow-hidden">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
       <div>
-        <a href="" class="btn btn-outline-dark btn-sm text-uppercase fs-6 rounded-1 banner-color">
-          Ver Mais
-          <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-            <use xlink:href="#arrow-right"></use>
-          </svg></a>
+        <span class="tajoia-badge tajoia-badge-danger mb-2">TOP 6 DA SEMANA</span>
+        <h2 class="display-5 fw-bold mb-0">Mais Vendidos</h2>
       </div>
+      <a href="#foodies" class="btn btn-outline-light">
+        Ver Catálogo Completo
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <use xlink:href="#arrow-right"></use>
+        </svg>
+      </a>
     </div>
 
-    <div class="products-carousel swiper">
+    <div class="products-carousel swiper pb-2">
       <div class="swiper-wrapper">
-        <% for(let i=0;(i<6);i++){ %>
-          <div class="swiper-slide">
-            <!--<div class="z-1 position-absolute rounded-3 m-3 px-3 border border-dark text-black fw-bold bg-white">
-            Pré-venda
-          </div>-->
-            <div class="card position-relative">
-              <a href="/single-product/<%= jogos[i].nome %>"><img src=<%=jogos[i].imagem %> class="rounded-4 game-card bg-white"
-                alt="image">
-                <div class="card-body p-0">
-
-                  <h3 class="card-title-promocao pt-4 m-0">
-                    <%= jogos[i].nome %>
-                  </h3>
+        <% for (let i = 0; i < Math.min(6, listaMaisVendidos.length); i++) { %>
+          <% const item = listaMaisVendidos[i]; %>
+          <% const isWished = (typeof wishlistIds !== 'undefined' && wishlistIds.includes(Number(item.id_jogo))); %>
+          <div class="swiper-slide h-auto">
+            <div class="game-product-card">
+              <a href="/single-product/<%= encodeURIComponent(item.nome) %>" class="game-card-media d-block">
+                <div class="z-1 position-absolute top-0 start-0 m-3 game-card_PROMO">
+                  TOP #<%= i + 1 %>
+                </div>
+                <img src="/<%= item.imagem %>" class="game-card" alt="<%= item.nome %>" />
               </a>
 
-              <div class="card-text">
-                <span class="rating secondary-font">
-                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                  <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                  5.0</span>
+              <div class="game-card-content">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="game-card-platform mb-0 text-truncate"><%= item.Plataforma %></span>
+                    <span class="d-inline-flex align-items-center gap-1 small fw-bold tajoia-text-gold">
+                      <iconify-icon icon="clarity:star-solid"></iconify-icon>
+                      <%= item.media_rating ? Number(item.media_rating).toFixed(1) : '5.0' %>
+                    </span>
+                  </div>
 
-                <h3 class="secondary-font text-primary">R$ <%= jogos[i].preco %>
-                </h3>
-                
-                <div class="d-flex flex-wrap mt-3">
-                  <form action="/adicionar-no-carrinho" method="post">
-                    <input type="hidden" name="idJogo" value="<%= jogos[i].id_jogo %>">
-                    <button type="submit" class="btn-cart me-3 px-4 pt-3 pb-3">
-                      <h5 class="text-uppercase m-0">COMPRAR AGORA</h5>
-                    </button>
-                  </form>
-                  <a href="javascript:void(0)" class="btn-wishlist px-4 pt-3 ">
-                    <iconify-icon icon="fluent:heart-28-filled" class="fs-5"></iconify-icon>
+                  <a href="/single-product/<%= encodeURIComponent(item.nome) %>">
+                    <h3 class="game-card-title text-truncate"><%= item.nome %></h3>
                   </a>
+                </div>
+
+                <div>
+                  <div class="game-card-price">
+                    <span>R$</span><%= formatCurrency(item.preco) %>
+                  </div>
+
+                  <div class="game-card-actions">
+                    <form action="/adicionar-no-carrinho" method="post" class="form-add-cart">
+                      <input type="hidden" name="idJogo" value="<%= item.id_jogo %>" />
+                      <button type="submit" class="btn-cart">
+                        <iconify-icon icon="mdi:cart-plus" class="fs-5"></iconify-icon>
+                        Comprar
+                      </button>
+                    </form>
+                    <a
+                      href="javascript:void(0)"
+                      class="btn-wishlist <%= isWished ? 'btn-wishlist-ativo' : '' %>"
+                      data-id="<%= item.id_jogo %>"
+                      title="Salvar nos Favoritos">
+                      <iconify-icon icon="fluent:heart-28-filled" class="fs-5"></iconify-icon>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        <% } %>
       </div>
-      <% } %>
     </div>
-  </div>
-  <!-- / products-carousel -->
-
-
   </div>
 </section>
+<% } %>
 
-<section id="foodies" class="my-5">
-  <div class="container my-5 py-5">
-
-    <div class="section-header d-md-flex justify-content-between align-items-center">
-      <h2 class="display-3 fw-normal">Destaques</h2>
-      <div class="mb-4 mb-md-0">
-        <p class="m-0">
-          <button class="filter-button me-4  active text-white fw-bold" data-filter="*">TODOS</button>
-          <button class="filter-button me-4 text-white fw-bold" data-filter=".pc">PC</button>
-          <button class="filter-button me-4 text-white fw-bold" data-filter=".xbox">X-BOX</button>
-          <button class="filter-button me-4 text-white fw-bold" data-filter=".play">PLAYSTATION</button>
-          <button class="filter-button me-4 text-white fw-bold" data-filter=".nin">NINTENDO</button>
-        </p>
-      </div>
-      <div>
-        <a href="javascript:void(0)" class="btn btn-outline-dark btn-lg text-uppercase fs-6 rounded-1">
-          VER MAIS
-          <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-            <use xlink:href="#arrow-right"></use>
-          </svg></a>
-      </div>
-    </div>
-
-    <div class="isotope-container row">
-
-      <% jogos.forEach(jogo=> { %>
-        <div class="item cat col-md-4 col-lg-3 my-4">
-          <!-- <div class="z-1 position-absolute rounded-3 m-3 px-3 border border-dark-subtle">
-          New
-        </div> -->
-          <div class="card position-relative">
-            <a href="/single-product/<%= jogo.nome %>">
-              <img src="<%= jogo.imagem %>" class="img-fluid rounded-4 game-card" alt="image">
-              <div class="card-body p-0 d-flex flex-column">
-                <h3 class="card-title pt-4 m-0 fs-3 text-truncate">
-                  <%= jogo.nome %>
-                </h3>
-            </a>
-            <div class="card-text">
-              <span class="rating secondary-font">
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                <iconify-icon icon="clarity:star-solid" class="text-primary"></iconify-icon>
-                5.0</span>
-
-              <h3 class="secondary-font text-primary">R$ <%= jogo.preco %>
-              </h3>
-              <div class="d-flex flex-wrap mt-3">
-                <a href="javascript:void(0)" class="btn-cart me-3 px-4 pt-3 pb-3">
-                  <h5 class="text-uppercase m-0">Comprar Agora</h5>
-                </a>
-                <a href="javascript:void(0)" class="btn-wishlist px-4 pt-3 ">
-                  <iconify-icon icon="fluent:heart-28-filled" class="fs-5"></iconify-icon>
-                </a>
-              </div>
-
-
-            </div>
-
-          </div>
-        </div>
-    </div>
-    <% }) %>
-  </div>
-
-
-  </div>
-</section>
-
-<section id="banner-2" class="my-3 banner-background">
+<!-- 4. CATÁLOGO PRINCIPAL & FILTROS POR PLATAFORMA -->
+<section id="foodies" class="py-5">
   <div class="container">
-    <div class="row flex-row-reverse banner-content align-items-center">
-      <div class="img-wrapper col-12 col-md-6">
-        <img src="images/games_special.png" class="img-fluid">
-      </div>
-      <div class="content-wrapper col-12 offset-md-1 col-md-5 p-5">
-        <h2 class="banner-title display-1 fw-normal">Ofertas Especiais!!!
-        </h2>
-        <a href="javascript:void(0)"
-          class="btn btn-outline-danger btn-lg text-uppercase fs-4 rounded-1 banner-color m-2 glow-on-hover"
-          id="especial">
-          Veja Agora
-          <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
-            <use xlink:href="#arrow-right"></use>
-          </svg></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+      <div>
+        <span class="tajoia-badge tajoia-badge-info mb-2">EXPLORAR LOJA</span>
+        <h2 class="display-5 fw-bold mb-1">Catálogo em Destaque</h2>
+        <% if (typeof filtroAtivo !== 'undefined' && filtroAtivo) { %>
+          <p class="text-info mb-0 small">
+            Filtro ativo: <strong>"<%= filtroAtivo %>"</strong> (<%= jogos.length %> resultado(s))
+            <a href="/#foodies" class="ms-2 tajoia-text-gold text-decoration-underline">Limpar filtro</a>
+          </p>
+        <% } %>
       </div>
 
+      <div class="filter-pills-group">
+        <button class="filter-button active" data-filter="*">Todos</button>
+        <button class="filter-button" data-filter=".pc">PC</button>
+        <button class="filter-button" data-filter=".xbox">Xbox</button>
+        <button class="filter-button" data-filter=".play">PlayStation</button>
+        <button class="filter-button" data-filter=".nin">Nintendo</button>
+      </div>
+    </div>
+
+    <% if (jogos.length === 0) { %>
+      <div class="text-center py-5 my-4 rounded-4 tajoia-card-panel p-5">
+        <iconify-icon icon="mdi:controller-off" class="fs-1 text-white-50 mb-3"></iconify-icon>
+        <h3 class="text-white mb-2">Nenhum jogo encontrado para essa busca</h3>
+        <p class="text-white-50 mb-4">Tente buscar por outro título ou limpar os filtros selecionados.</p>
+        <a href="/#foodies" class="btn btn-primary">Ver Todos os Jogos</a>
+      </div>
+    <% } else { %>
+      <div class="isotope-container row g-4">
+        <% jogos.forEach(jogo => { %>
+          <% const platformClasses = typeof getPlatformClasses === 'function' ? getPlatformClasses(jogo.Plataforma) : 'pc'; %>
+          <% const isWished = (typeof wishlistIds !== 'undefined' && wishlistIds.includes(Number(jogo.id_jogo))); %>
+          <div class="item <%= platformClasses %> col-sm-6 col-md-4 col-lg-3">
+            <div class="game-product-card">
+              <a href="/single-product/<%= encodeURIComponent(jogo.nome) %>" class="game-card-media d-block">
+                <% if (Number(jogo.preco) <= 50) { %>
+                  <div class="z-1 position-absolute top-0 start-0 m-3 game-card_PROMO">
+                    Oferta
+                  </div>
+                <% } %>
+                <img src="/<%= jogo.imagem %>" class="game-card" alt="<%= jogo.nome %>" />
+              </a>
+
+              <div class="game-card-content">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="game-card-platform mb-0 text-truncate"><%= jogo.Plataforma %></span>
+                    <span class="d-inline-flex align-items-center gap-1 small fw-bold tajoia-text-gold">
+                      <iconify-icon icon="clarity:star-solid"></iconify-icon>
+                      <%= jogo.media_rating ? Number(jogo.media_rating).toFixed(1) : '5.0' %>
+                    </span>
+                  </div>
+
+                  <a href="/single-product/<%= encodeURIComponent(jogo.nome) %>">
+                    <h3 class="game-card-title text-truncate"><%= jogo.nome %></h3>
+                  </a>
+                </div>
+
+                <div>
+                  <div class="game-card-price">
+                    <span>R$</span><%= formatCurrency(jogo.preco) %>
+                  </div>
+
+                  <div class="game-card-actions">
+                    <form action="/adicionar-no-carrinho" method="post" class="form-add-cart">
+                      <input type="hidden" name="idJogo" value="<%= jogo.id_jogo %>" />
+                      <button type="submit" class="btn-cart">
+                        <iconify-icon icon="mdi:cart-plus" class="fs-5"></iconify-icon>
+                        Comprar
+                      </button>
+                    </form>
+                    <a
+                      href="javascript:void(0)"
+                      class="btn-wishlist <%= isWished ? 'btn-wishlist-ativo' : '' %>"
+                      data-id="<%= jogo.id_jogo %>"
+                      title="Salvar nos Favoritos">
+                      <iconify-icon icon="fluent:heart-28-filled" class="fs-5"></iconify-icon>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- 5. BANNER DE OFERTAS ESPECIAIS -->
+<section id="banner-2" class="py-4">
+  <div class="container">
+    <div class="hero-slide-card">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="hero-badge">
+            <iconify-icon icon="mdi:lightning-bolt"></iconify-icon>
+            Seleção Especial
+          </span>
+          <h2 class="banner-title mb-3">
+            Grandes títulos por <span class="banner-color">menos de R$ 100!</span>
+          </h2>
+          <p class="text-white-50 fs-5 mb-4">
+            Aproveite nossa curadoria de jogos com desconto imediato e garanta sua próxima aventura hoje mesmo.
+          </p>
+          <a href="/?ate=100#foodies" class="btn btn-primary btn-lg">
+            Ver Jogos até R$ 100
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <use xlink:href="#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="/images/games_special.png" class="img-fluid hero-img" alt="Ofertas Especiais" />
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="testimonial">
-  <div class="container my-5 py-5">
-    <div class="row">
-      <div class="offset-md-1 col-md-10">
+<!-- 6. DEPOIMENTOS DA COMUNIDADE -->
+<section id="testimonial" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="tajoia-badge tajoia-badge-warning mb-2">AVALIAÇÕES VERIFICADAS</span>
+      <h2 class="display-6 fw-bold">O Que Dizem Nossos Jogadores</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
         <div class="swiper testimonial-swiper">
           <div class="swiper-wrapper">
 
             <div class="swiper-slide">
-              <div class="row ">
-                <div class="col-2">
-                  <iconify-icon icon="ri:double-quotes-l" class="quote-icon text-primary"></iconify-icon>
-                </div>
-                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
-                  <p class="testimonial-content fs-2">Após a compra entregaram super rápido meu jogo</p>
-                  <p class="text-white">- Fabrício Feres</p>
-                </div>
+              <div class="testimonial-card text-center">
+                <div class="mb-3 tajoia-text-gold fs-4">★★★★★</div>
+                <p class="fs-4 text-white mb-3">
+                  "Após a compra entregaram super rápido a chave do meu jogo. Ativei na Steam em menos de 1 minuto!"
+                </p>
+                <strong class="text-primary">— Fabrício Feres</strong>
               </div>
             </div>
+
             <div class="swiper-slide">
-              <div class="row ">
-                <div class="col-2">
-                  <iconify-icon icon="ri:double-quotes-l" class="quote-icon text-primary"></iconify-icon>
-                </div>
-                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
-                  <p class="testimonial-content fs-2">Entrega rápida e com preço justo</p>
-                  <p class="text-white">- Gianlucca Fadiga</p>
-                </div>
+              <div class="testimonial-card text-center">
+                <div class="mb-3 tajoia-text-gold fs-4">★★★★★</div>
+                <p class="fs-4 text-white mb-3">
+                  "Entrega digital instantânea e com preço justo. Melhor loja nacional de jogos!"
+                </p>
+                <strong class="text-primary">— Gianlucca Fadiga</strong>
               </div>
             </div>
+
             <div class="swiper-slide">
-              <div class="row ">
-                <div class="col-2">
-                  <iconify-icon icon="ri:double-quotes-l" class="quote-icon text-primary"></iconify-icon>
-                </div>
-                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
-                  <p class="testimonial-content fs-2">Estou muito feliz em achar esse site</p>
-                  <p class="text-white">- Gustavo Almeida</p>
-                </div>
+              <div class="testimonial-card text-center">
+                <div class="mb-3 tajoia-text-gold fs-4">★★★★★</div>
+                <p class="fs-4 text-white mb-3">
+                  "Muito fácil de navegar, filtrar os jogos por plataforma e acessar todas as keys no painel."
+                </p>
+                <strong class="text-primary">— Gustavo Heubel</strong>
               </div>
             </div>
+
             <div class="swiper-slide">
-              <div class="row ">
-                <div class="col-2">
-                  <iconify-icon icon="ri:double-quotes-l" class="quote-icon text-primary"></iconify-icon>
-                </div>
-                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
-                  <p class="testimonial-content fs-2">Esse site é bom demais</p>
-                  <p class="text-white">- Gabriel Brandão</p>
-                </div>
+              <div class="testimonial-card text-center">
+                <div class="mb-3 tajoia-text-gold fs-4">★★★★★</div>
+                <p class="fs-4 text-white mb-3">
+                  "Catálogo completo e atendimento nota 10. Recomendo a TaJoia Games para todo mundo!"
+                </p>
+                <strong class="text-primary">— Gabriel Brandão</strong>
               </div>
             </div>
 
           </div>
-
-          <div class="swiper-pagination"></div>
+          <div class="swiper-pagination position-relative mt-4"></div>
         </div>
       </div>
     </div>
   </div>
+</section>
 
-  <section id="register" style="background: linear-gradient(to bottom, #070819, #4b6f98, #070819)">
-    <div class="container">
-      <div class="row my-5 py-5">
-        <div class="offset-md-3 col-md-6 my-5 ">
-          <h2 class="display-3 fw-normal text-center text-white-emphasis">Ganhe 20% de <span
-              class="card-title-promocao fw-bold">desconto</span> na sua primeira Compra!!!
-          </h2>
-          <form>
-            <div class="mb-3">
-              <input type="email" class="form-control form-control-lg formulario" name="email" id="email"
-                placeholder="Digite seu endereço de Email">
-            </div>
-            <div class="mb-3">
-              <input type="password" class="form-control form-control-lg formulario" name="email" id="password1"
-                placeholder="Crie a senha">
-            </div>
-            <div class="mb-3">
-              <input type="password" class="form-control form-control-lg formulario" name="email" id="password2"
-                placeholder="Digite a senha novamente">
-            </div>
+<!-- 7. BANNER DE CADASTRO RÁPIDO (EXIBIDO APENAS PARA VISITANTES) -->
+<% if (!user) { %>
+<section id="register" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="p-4 p-md-5 rounded-4 tajoia-header-client">
+          <div class="text-center mb-4">
+            <span class="tajoia-badge tajoia-badge-danger mb-2">BÔNUS DE BOAS-VINDAS</span>
+            <h2 class="display-6 fw-bold text-white">
+              Crie sua conta gratuita na <span class="banner-color">TaJoia Games</span>
+            </h2>
+            <p class="text-white-50 mb-0">
+              Gerencie seus pedidos, salve favoritos e receba suas chaves digitais instantaneamente.
+            </p>
+          </div>
 
-            <div class="d-grid gap-2">
-              <a type="button" class="btn btn-dark btn-lg rounded-1" href="/login">CADASTRAR</a>
+          <form action="/cadastrar" method="POST" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-white-50 small">Nome Completo</label>
+              <input type="text" class="form-control" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50 small">E-mail</label>
+              <input type="email" class="form-control" name="email" placeholder="seuemail@exemplo.com" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50 small">Senha</label>
+              <input type="password" class="form-control" name="senha" placeholder="Mínimo 4 caracteres" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white-50 small">Confirmar Senha</label>
+              <input type="password" class="form-control" name="confirmarSenha" placeholder="Repita a senha" required />
+            </div>
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-primary btn-lg w-100">
+                Criar Minha Conta Agora
+              </button>
             </div>
           </form>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+<% } %>
 
-  <section id="service">
-    <div class="container py-5 my-5">
-      <div class="row g-md-5 pt-4">
-        <div class="col-md-3 my-3">
-          <div class="card">
-            <div>
-              <iconify-icon class="service-icon text-primary" icon="la:shopping-cart"></iconify-icon>
-            </div>
-            <h3 class="card-title py-2 m-0">Entrega rápida</h3>
-            <div class="card-text">
-              <p class="blog-paragraph fs-6">Receba em até 2 horas após aprovação do pagamento.</p>
-            </div>
+<!-- 8. DIFERENCIAIS DA LOJA -->
+<section id="service" class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-feature-card">
+          <div class="service-icon-box">
+            <iconify-icon icon="la:bolt"></iconify-icon>
           </div>
+          <h4 class="fw-bold mb-2">Entrega Imediata</h4>
+          <p class="text-white-50 small mb-0">
+            Sua chave de ativação é liberada automaticamente no seu painel logo após a confirmação.
+          </p>
         </div>
-        <div class="col-md-3 my-3">
-          <div class="card">
-            <div>
-              <iconify-icon class="service-icon text-primary" icon="la:user-check"></iconify-icon>
-            </div>
-            <h3 class="card-title py-2 m-0">Pagamento 100% seguro</h3>
-            <div class="card-text">
-              <p class="blog-paragraph fs-6">Contamos com um sistema seguro e confiável para pagamentos por
-                quaisquer meios.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3 my-3">
-          <div class="card">
-            <div>
-              <iconify-icon class="service-icon text-primary" icon="la:tag"></iconify-icon>
-            </div>
-            <h3 class="card-title py-2 m-0">Ofertas diárias</h3>
-            <div class="card-text">
-              <p class="blog-paragraph fs-6">Novas ofertas todos os dias.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3 my-3">
-          <div class="card">
-            <div>
-              <iconify-icon class="service-icon text-primary" icon="la:award"></iconify-icon>
-            </div>
-            <h3 class="card-title py-2 m-0">Satisfação garantida</h3>
-            <div class="card-text">
-              <p class="blog-paragraph fs-6">Compre, receba, jogue.</p>
-            </div>
-          </div>
-        </div>
+      </div>
 
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-feature-card">
+          <div class="service-icon-box">
+            <iconify-icon icon="la:shield-alt"></iconify-icon>
+          </div>
+          <h4 class="fw-bold mb-2">Pagamento 100% Seguro</h4>
+          <p class="text-white-50 small mb-0">
+            Transações protegidas via PIX, Cartão de Crédito e Gift Cards oficiais.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-feature-card">
+          <div class="service-icon-box">
+            <iconify-icon icon="la:tags"></iconify-icon>
+          </div>
+          <h4 class="fw-bold mb-2">Ofertas Diárias</h4>
+          <p class="text-white-50 small mb-0">
+            Descontos reais todos os dias nos maiores lançamentos para PC e Consoles.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-feature-card">
+          <div class="service-icon-box">
+            <iconify-icon icon="la:headset"></iconify-icon>
+          </div>
+          <h4 class="fw-bold mb-2">Garantia Oficial</h4>
+          <p class="text-white-50 small mb-0">
+            Todas as licenças são originais e verificadas junto às distribuidoras oficiais.
+          </p>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
